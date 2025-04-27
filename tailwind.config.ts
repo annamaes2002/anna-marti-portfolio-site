@@ -24,6 +24,7 @@ export default {
         secondary: "#F5F2EA",
         "text-primary": "#2C3338",
         accent: "#6B8F71",
+        border: "#E2E8F0", // Added border color definition
       },
       fontFamily: {
         sans: ["Inter", "sans-serif"],

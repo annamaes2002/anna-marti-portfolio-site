@@ -20,11 +20,13 @@ export default {
     },
     extend: {
       colors: {
+        background: "hsl(var(--background))",
+        foreground: "hsl(var(--foreground))",
         primary: "#8BA888",
         secondary: "#F5F2EA",
         "text-primary": "#2C3338",
         accent: "#6B8F71",
-        border: "#E2E8F0", // Added border color definition
+        border: "#E2E8F0",
       },
       fontFamily: {
         sans: ["Inter", "sans-serif"],
@@ -42,3 +44,4 @@ export default {
   },
   plugins: [require("tailwindcss-animate")],
 } satisfies Config;
+

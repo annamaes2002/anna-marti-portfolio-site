@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Mail, Briefcase, Calendar } from 'lucide-react';
+import { Mail, Briefcase, Linkedin } from 'lucide-react';
 
 const Hero = () => {
   return (
@@ -19,18 +19,27 @@ const Hero = () => {
                 <Mail size={20} />
                 <span>annamaes2002@gmail.com</span>
               </a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="flex items-center space-x-2 text-gray-600 hover:text-primary transition-colors">
+              <a href="https://www.linkedin.com/in/anna-marti-estape" target="_blank" rel="noopener noreferrer" className="flex items-center space-x-2 text-gray-600 hover:text-primary transition-colors">
                 <Briefcase size={20} />
                 <span>LinkedIn</span>
               </a>
             </div>
           </div>
-          <div className="relative">
+          <div className="relative flex flex-col items-center">
             <img
               src="/lovable-uploads/28f54e67-3f4b-4d6e-9d96-4f540df27d88.png"
               alt="Anna Martí Estapé"
               className="rounded-lg shadow-xl mx-auto max-w-md animate-fade-in"
             />
+            <a 
+              href="https://www.linkedin.com/in/anna-marti-estape" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="mt-4 flex items-center space-x-2 text-gray-600 hover:text-primary transition-colors"
+            >
+              <Linkedin size={24} />
+              <span>Connect on LinkedIn</span>
+            </a>
           </div>
         </div>
       </div>

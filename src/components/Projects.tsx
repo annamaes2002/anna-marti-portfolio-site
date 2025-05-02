@@ -16,7 +16,7 @@ const Projects = () => {
     {
       title: "BSc Dissertation: The UN’s Sustainable Development Target 6.5 in Geneva: Transboundary water management in Greater Geneva, a modern case study of hydro diplomacy ",
       institution: "Pompeu Fabra University",
-      pdf: "/pdfs/DISSERTATION; Anna Martí Estapé.docx (1).pdf",
+      pdf: "/pdfs/bsc_disseration.pdf",
       year: "2024"
     },
     {
@@ -49,19 +49,19 @@ const Projects = () => {
     {
       title: "Policy Advice: Sneek’s car-free policy",
       institution: "University of Groningen",
-      pdf: "/pdfs/Assignment 6_ Policy Advice.pdf",
+      pdf: "/pdfs/car_free_policy.pdf",
       year: "2025"
     },
     {
       title: "New life to vacant spaces through community-centred placemaking: The case of the Hostafrancs market",
       institution: "University of Groningen",
-      pdf: "/pdfs/Individual Assignment; Anna Martí Estapé (4).pdf",
+      pdf: "/pdfs/placemaking.pdf",
       year: "2025"
     },
     {
       title: "Loss of biodiversity in the Alpine region",
       institution: "University of Groningen",
-      pdf: "/pdfs/REP_ONLY_2.pdf",
+      pdf: "/pdfs/biodiversity_loss.pdf",
       year: "2025"
     }
   ];
@@ -102,27 +102,26 @@ const Projects = () => {
 
         {/* Modal Popup */}
         {openPdf && (
+        <div
+          className="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-40"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setOpenPdf(null)} // Close on background click
+        >
           <div
-            className="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50"
-            role="dialog"
-            aria-modal="true"
+            className="bg-white w-[70%] h-[75%] rounded-lg shadow-lg relative p-4 overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
           >
-            <div className="bg-white w-[90%] h-[90%] rounded-lg shadow-lg relative p-4">
-              <button
-                className="absolute top-4 right-4 text-gray-700 hover:text-red-600 text-2xl font-bold"
-                onClick={() => setOpenPdf(null)}
-                aria-label="Close PDF viewer"
-              >
-                ×
-              </button>
-              <iframe
-                src={openPdf}
-                className="w-full h-full border-0 rounded"
-                title="PDF Viewer"
-              />
-            </div>
+
+            <iframe
+              src={encodeURI(openPdf)}
+              className="w-full h-full border-0 rounded"
+              title="PDF Viewer"
+            />
           </div>
-        )}
+        </div>
+      )}
+
       </div>
     </section>
   );

@@ -14,13 +14,13 @@ const Projects = () => {
 
   const projects = [
     {
-      title: "BSc Dissertation: The UN’s Sustainable Development Target 6.5 in Geneva: Transboundary water management in Greater Geneva, a modern case study of hydro diplomacy ",
+      title: "BSc Dissertation: The UN’s Sustainable Development Target 6.5 in Geneva: Transboundary water management in Greater Geneva, a modern case study of hydro diplomacy",
       institution: "Pompeu Fabra University",
-      pdf: "/pdfs/bsc_disseration.pdf",
+      pdf: "pdfs/bsc_disseration.pdf",
       year: "2024"
     },
     {
-      title: "Pre-MSc Dissertation:Addressing soundscape deterioration: Strategies for mitigating noise pollution in areas affected by overtourism",
+      title: "Pre-MSc Dissertation: Addressing soundscape deterioration: Strategies for mitigating noise pollution in areas affected by overtourism",
       institution: "University of Groningen",
       description: (
         <a
@@ -68,23 +68,23 @@ const Projects = () => {
 
   return (
     <section className="py-20 bg-secondary" id="projects">
-      <div className="container mx-auto px-6">
+      <div className="container mx-auto px-4 sm:px-6">
         <h2 className="text-3xl font-bold mb-12 text-text-primary">Academic Projects</h2>
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
           {projects.map((project, index) => {
             const isPdf = !!project.pdf;
 
             return (
               <div
                 key={index}
-                className={`bg-white p-6 rounded-lg shadow-md animate-fade-in ${
+                className={`bg-white p-5 sm:p-6 rounded-lg shadow-md animate-fade-in ${
                   isPdf ? 'cursor-pointer' : ''
                 }`}
                 onClick={() => isPdf && setOpenPdf(project.pdf!)}
               >
-                <div className="mb-4">
-                  <p className="text-xl font-semibold text-text-primary">{project.title}</p>
-                  <p className="text-primary font-semibold">{project.institution}</p>
+                <div className="mb-3">
+                  <p className="text-lg sm:text-xl font-semibold text-text-primary">{project.title}</p>
+                  <p className="text-primary font-medium">{project.institution}</p>
                   <p className="text-gray-600 mt-1">{project.year}</p>
                 </div>
                 <p className="text-gray-600">
@@ -102,26 +102,24 @@ const Projects = () => {
 
         {/* Modal Popup */}
         {openPdf && (
-        <div
-          className="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-40"
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setOpenPdf(null)} // Close on background click
-        >
           <div
-            className="bg-white w-[70%] h-[75%] rounded-lg shadow-lg relative p-4 overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-40 px-4"
+            role="dialog"
+            aria-modal="true"
+            onClick={() => setOpenPdf(null)} // Close on background click
           >
-
-            <iframe
-              src={encodeURI(openPdf)}
-              className="w-full h-full border-0 rounded"
-              title="PDF Viewer"
-            />
+            <div
+              className="bg-white w-[95%] md:w-[70%] h-[90%] md:h-[75%] rounded-lg shadow-lg relative p-4 overflow-hidden"
+              onClick={(e) => e.stopPropagation()} // Prevent close on modal click
+            >
+              <iframe
+                src={encodeURI(openPdf)}
+                className="w-full h-full border-0 rounded"
+                title="PDF Viewer"
+              />
+            </div>
           </div>
-        </div>
-      )}
-
+        )}
       </div>
     </section>
   );

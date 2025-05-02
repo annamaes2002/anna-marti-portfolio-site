@@ -10,12 +10,19 @@ const Skills = () => {
   ];
 
   const skills = [
+    "R-Studio",
+    "Stata",
+    "Statistics",
     "Driver's license",
     "Adobe Illustrator",
+    "Adobe Photoshop",
     "Microsoft Office Package",
     "Multidisciplinary analysis",
     "Qualitative analysis",
-    "Excel"
+    "Environmental Impact Assessment",
+    "Social Impact Assessment",
+    "Data Analysis",
+    
   ];
 
   return (

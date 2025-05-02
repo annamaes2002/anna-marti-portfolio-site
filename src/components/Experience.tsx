@@ -4,28 +4,33 @@ import React from 'react';
 const Experience = () => {
   const experiences = [
     {
-      title: "Secretary, Master Network Committee FSS",
-      company: "Executive Committee member",
+      title: "Secretary",
+      company: "Master Network Committee FSS",
+      type: "Executive Committee member",
       period: "Oct 2024 - Present",
-      skills: ["Project management", "Note taking"]
+      skills: ["Project management", "Note taking", "Agenda"]
+    }, 
+    {
+      title: "Accounting Assistant",
+      company: "Estapé-Mir S.L.",
+      type: "Internship",
+      period: "Jul 2024 - Aug 2024",
+      skills: ["Office administration", "Microsoft Excel", "Accounting"]
     },
     {
       title: "Waitress",
-      company: "Cato Catering",
+      company: "Cato Catering", 
+      type: "Part-time job",
       period: "Sep 2024 - Present",
-      skills: ["Customer service", "Teamwork"]
+      skills: ["Customer service", "Teamwork", "Multitasking"]
     },
-    {
-      title: "Administrative assistant",
-      company: "Estapé-Mir S.L.",
-      period: "Jul 2024",
-      skills: ["Office administration", "Data analysis"]
-    },
+   
     {
       title: "English Translator",
       company: "UN Volunteers Europe and Central Asia",
+      type: "Volunteering",
       period: "Jul 2023 - Aug 2023",
-      skills: ["Intercultural skills", "Language proficiency"]
+      skills: ["Intercultural skills", "Advanced language proficiency", "Attention to detail"]
     }
   ];
 
@@ -38,6 +43,7 @@ const Experience = () => {
             <div key={index} className="bg-white p-6 rounded-lg shadow-md animate-fade-in">
               <h3 className="text-xl font-semibold text-text-primary">{exp.title}</h3>
               <p className="text-primary mt-1">{exp.company}</p>
+              <p className="text-primary mt-1 font-semibold">{exp.type}</p>
               <p className="text-gray-600 mt-1">{exp.period}</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {exp.skills.map((skill, idx) => (

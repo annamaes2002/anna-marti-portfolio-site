@@ -9,7 +9,7 @@ const Contact = () => {
         <h2 className="text-3xl font-bold mb-12 text-text-primary">Contact</h2>
         <div className="max-w-2xl mx-auto text-center space-y-8 animate-fade-in">
           <p className="text-lg text-gray-600">
-            I'm currently based in Groningen, Netherlands. Feel free to reach out for collaborations or opportunities!
+            Feel free to reach out for collaborations or opportunities!
           </p>
           <div className="flex flex-col md:flex-row justify-center gap-6">
             <a
@@ -20,7 +20,7 @@ const Contact = () => {
               <span>Email Me</span>
             </a>
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/anna-marti-estape"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center space-x-2 bg-secondary text-text-primary px-6 py-3 rounded-lg hover:bg-gray-200 transition-colors"

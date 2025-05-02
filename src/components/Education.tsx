@@ -1,4 +1,3 @@
-
 import React from 'react';
 
 const Education = () => {
@@ -7,21 +6,35 @@ const Education = () => {
       degree: "MSc Society, Sustainability and Planning",
       school: "University of Groningen",
       period: "2024-2025",
-      details: ["Impact Assessment & Policy Evaluation", "Planning Theory"]
+      details: [
+        { name: "Impact Assessment & Policy Evaluation", url: "https://ocasys.rug.nl/current/catalog/course/GEMIAPE#GEMIAPE.2024-2025.1" },
+        { name: "Revitalising Neighbourhoods", url: "https://ocasys.rug.nl/current/catalog/course/GEMRN#GEMRN.2024-2025.1" },
+        { name: "Living Lab Sustainable Places", url: "https://ocasys.rug.nl/current/catalog/course/GEMLLSP#GEMLLSP.2024-2025.1" }
+      ]
     },
     {
       degree: "Pre-MSc Society, Sustainability and Planning",
       school: "University of Groningen",
       period: "2023-2024",
       grade: "Average grade: 8.16",
-      details: ["Statistics I", "Methods for Academic Research"]
+      details: [
+        { name: "Statistics I", url: "https://ocasys.rug.nl/current/catalog/course/GESP1#GESP1.2024-2025.1" },
+        { name: "Methods for Academic Research", url: "https://ocasys.rug.nl/current/catalog/course/GEASRM#GEASRM.2024-2025.1" },
+        { name: "Urbanism & Planning", url: "https://ocasys.rug.nl/current/catalog/course/GESP1#GESP1.2024-2025.1" },
+        { name: "People, Place and Culture", url: "https://ocasys.rug.nl/current/catalog/course/GEPPLCUL#GEPPLCUL.2024-2025.1" }
+      ]
     },
     {
       degree: "BSc Global Studies",
       school: "Pompeu Fabra University",
       period: "2020-2023",
       grade: "Average grade: 8.4",
-      details: ["Data Analysis", "International Environmental Law"]
+      details: [
+        { name: "Data Analysis", url: "https://www.upf.edu/documents/3395976/4210861/Globals+Studies+contents+subjects+ENG.pdf/3e820309-9975-4fe7-a6e5-1968fd3469fb" },
+        { name: "International Environmental Law", url: "https://www.upf.edu/documents/3395976/4210861/Globals+Studies+contents+subjects+ENG.pdf/3e820309-9975-4fe7-a6e5-1968fd3469fb" },
+        { name: "International Relations", url: "https://www.upf.edu/documents/3395976/4210861/Globals+Studies+contents+subjects+ENG.pdf/3e820309-9975-4fe7-a6e5-1968fd3469fb" },
+        { name: "Economics and International Finance", url: "https://www.upf.edu/documents/3395976/4210861/Globals+Studies+contents+subjects+ENG.pdf/3e820309-9975-4fe7-a6e5-1968fd3469fb" }
+      ]
     }
   ];
 
@@ -36,11 +49,26 @@ const Education = () => {
               <p className="text-gray-600 mt-1">{edu.school}</p>
               <p className="text-primary mt-1">{edu.period}</p>
               {edu.grade && <p className="text-gray-600 mt-1">{edu.grade}</p>}
-              <ul className="mt-2 space-y-1">
-                {edu.details.map((detail, idx) => (
-                  <li key={idx} className="text-gray-600">• {detail}</li>
-                ))}
-              </ul>
+              <div className="mt-2 flex gap-x-4 pl-2">
+                <ul className="list-disc text-sm text-gray-600 space-y-1 pl-4">
+                  {edu.details.slice(0, Math.ceil(edu.details.length / 2)).map((detail, idx) => (
+                    <li key={idx}>
+                      <a href={detail.url} target="_blank" rel="noopener noreferrer" className="hover:underline text-primary">
+                        {detail.name}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <ul className="list-disc text-sm text-gray-600 space-y-1 pl-4">
+                  {edu.details.slice(Math.ceil(edu.details.length / 2)).map((detail, idx) => (
+                    <li key={idx}>
+                      <a href={detail.url} target="_blank" rel="noopener noreferrer" className="hover:underline text-primary">
+                        {detail.name}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           ))}
         </div>

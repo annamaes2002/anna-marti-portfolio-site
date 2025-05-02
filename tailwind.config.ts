@@ -23,7 +23,7 @@ export default {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         primary: "#8BA888",
-        secondary: "#F5F2EA",
+        secondary: "#8ba88880",
         "text-primary": "#2C3338",
         accent: "#6B8F71",
         border: "#E2E8F0",

@@ -3,14 +3,35 @@ import React, { useState, useEffect } from 'react';
 const Projects = () => {
   const [openPdf, setOpenPdf] = useState<string | null>(null);
 
-  // Close modal on Escape key
+  // Handle Esc key to close modal
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpenPdf(null);
+      if (e.key === 'Escape') closeModal();
     };
     document.addEventListener('keydown', handleEsc);
     return () => document.removeEventListener('keydown', handleEsc);
   }, []);
+
+  // Handle browser back button
+  useEffect(() => {
+    if (openPdf) {
+      window.history.pushState({ pdfOpen: true }, '');
+    }
+
+    const handlePopState = () => {
+      if (openPdf) setOpenPdf(null);
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [openPdf]);
+
+  const closeModal = () => {
+    setOpenPdf(null);
+    if (window.history.state?.pdfOpen) {
+      window.history.back();
+    }
+  };
 
   const projects = [
     {
@@ -106,7 +127,7 @@ const Projects = () => {
             className="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-40 px-4"
             role="dialog"
             aria-modal="true"
-            onClick={() => setOpenPdf(null)} // Close on background click
+            onClick={closeModal} // Close on background click
           >
             <div
               className="bg-white w-[95%] md:w-[70%] h-[90%] md:h-[75%] rounded-lg shadow-lg relative p-4 overflow-hidden"

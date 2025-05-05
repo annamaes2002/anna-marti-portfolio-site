@@ -18,7 +18,7 @@ const Education = () => {
       period: "2023-2024",
       grade: "Average grade: 8.16",
       details: [
-        { name: "Statistics I", url: "https://ocasys.rug.nl/current/catalog/course/GESP1#GESP1.2024-2025.1" },
+        { name: "Statistics", url: "https://ocasys.rug.nl/current/catalog/course/GESTAT1#GESTAT1.2024-2025.1" },
         { name: "Methods for Academic Research", url: "https://ocasys.rug.nl/current/catalog/course/GEASRM#GEASRM.2024-2025.1" },
         { name: "Urbanism & Planning", url: "https://ocasys.rug.nl/current/catalog/course/GESP1#GESP1.2024-2025.1" },
         { name: "People, Place and Culture", url: "https://ocasys.rug.nl/current/catalog/course/GEPPLCUL#GEPPLCUL.2024-2025.1" }

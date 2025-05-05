@@ -8,7 +8,7 @@ const Experience = () => {
       company: "Master Network Committee FSS",
       type: "Executive Committee member",
       period: "Oct 2024 - Present",
-      skills: ["Project management", "Note taking", "Agenda"]
+      skills: ["Project management", "Communication", "Agenda"]
     }, 
     {
       title: "Accounting Assistant",

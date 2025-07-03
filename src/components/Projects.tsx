@@ -55,6 +55,12 @@ const Projects = () => {
       institution: "Pompeu Fabra University",
       pdf: "pdfs/bsc_disseration.pdf",
       year: "2023"
+    },
+    {
+      title: "MSc Dissertation: Commerce and community: Understanding municipal markets as key infrastructures for neighbourhood social capital in Barcelona",
+      institution: "University of Groningen",
+      pdf: "pdfs/msc_thesis.pdf",
+      year: "2025"
     }
     
   ];

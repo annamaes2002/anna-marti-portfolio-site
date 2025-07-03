@@ -21,7 +21,7 @@ const Experience = () => {
       title: "Waitress",
       company: "Cato Catering", 
       type: "Part-time job",
-      period: "Sep 2024 - Present",
+      period: "Sep 2024 - Jul 2025",
       skills: ["Customer service", "Teamwork", "Multitasking"]
     },
    

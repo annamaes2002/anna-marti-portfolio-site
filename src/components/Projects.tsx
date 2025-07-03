@@ -34,7 +34,13 @@ const Projects = () => {
   };
 
   // Categorized project lists
-  const dissertations = [
+  const dissertations = [ 
+    {
+      title: "MSc Dissertation: Commerce and community: Understanding municipal markets as key infrastructures for neighbourhood social capital in Barcelona",
+      institution: "University of Groningen",
+      pdf: "pdfs/msc_thesis.pdf",
+      year: "2025"
+    },
     {
       title: "Pre-MSc Dissertation: Addressing soundscape deterioration: Strategies for mitigating noise pollution in areas affected by overtourism",
       institution: "University of Groningen",
@@ -55,14 +61,7 @@ const Projects = () => {
       institution: "Pompeu Fabra University",
       pdf: "pdfs/bsc_disseration.pdf",
       year: "2023"
-    },
-    {
-      title: "MSc Dissertation: Commerce and community: Understanding municipal markets as key infrastructures for neighbourhood social capital in Barcelona",
-      institution: "University of Groningen",
-      pdf: "pdfs/msc_thesis.pdf",
-      year: "2025"
     }
-    
   ];
 
   const conferences = [

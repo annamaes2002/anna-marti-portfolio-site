@@ -17,7 +17,7 @@ const Contact = () => {
               className="flex items-center justify-center space-x-2 bg-primary text-white px-6 py-3 rounded-lg hover:bg-accent transition-colors"
             >
               <Mail size={20} />
-              <span>Email Me</span>
+              <span>Email me</span>
             </a>
             <a
               href="https://www.linkedin.com/in/anna-marti-estape"

@@ -11,11 +11,12 @@ const Skills = () => {
   const technicalSkills = [
     "R-Studio",
     "Stata",
-    "Statistics",
     "Adobe Illustrator",
     "Adobe Photoshop",
+    "GIS",
     "Microsoft Office Package",
-    "Data Analysis"
+    "Data Analysis",
+    "Statistics"
   ];
 
   const interpersonalSkills = [

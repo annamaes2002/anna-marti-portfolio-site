@@ -61,7 +61,7 @@ const Hero = () => {
 
           <div className="mx-auto w-full max-w-xs motion-safe:animate-fade-in">
             <img
-              src="/lovable-uploads/28f54e67-3f4b-4d6e-9d96-4f540df27d88.png"
+              src="/images/anna-marti-estape.png"
               alt="Portrait of Anna Martí Estapé"
               className="aspect-[4/5] w-full rounded-2xl object-cover shadow-lg ring-1 ring-line"
             />

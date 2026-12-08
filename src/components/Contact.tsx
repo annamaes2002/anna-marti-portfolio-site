@@ -1,27 +1,41 @@
-import { Download, Linkedin, Mail } from 'lucide-react';
+import { useState } from 'react';
+import { Check, Copy, Download, Linkedin } from 'lucide-react';
 import { CV_URL, EMAIL, LINKEDIN_URL } from '@/lib/site';
+import { useI18n } from '@/i18n/context';
 
 const Contact = () => {
+  const { t } = useI18n();
+  const [copied, setCopied] = useState(false);
+
+  // mailto: does nothing for visitors without an email app, so copying is the dependable fallback.
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.prompt(t.contact.copyPrompt, EMAIL);
+    }
+  };
+
   return (
     <>
       <section id="contact" aria-labelledby="contact-heading" className="bg-ink py-14 text-white md:py-20">
         <div className="container max-w-3xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-sage">Contact</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-sage">{t.nav.sections.contact}</p>
           <h2 id="contact-heading" className="mt-3 font-serif text-3xl font-semibold md:text-4xl">
-            Let's work together
+            {t.contact.title}
           </h2>
-          <p className="mx-auto mt-5 max-w-prose text-lg leading-relaxed text-white/80">
-            I am looking for graduate roles in urban planning, social impact, or sustainability
-            consulting. Feel free to reach out for collaborations or opportunities.
-          </p>
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <a
-              href={`mailto:${EMAIL}`}
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-white px-6 py-3 font-medium text-ink transition-colors hover:bg-sage-light"
+          <p className="mx-auto mt-5 max-w-prose text-lg leading-relaxed text-white/80">{t.contact.text}</p>
+          <div className="mt-8 flex flex-col justify-center gap-3 whitespace-nowrap sm:flex-row sm:flex-wrap">
+            <button
+              type="button"
+              onClick={copyEmail}
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-white/40 px-6 py-3 font-medium text-white transition-colors hover:bg-white/10"
             >
-              <Mail size={18} aria-hidden="true" />
-              {EMAIL}
-            </a>
+              {copied ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
+              <span aria-live="polite">{copied ? t.contact.copied : t.contact.copyEmail}</span>
+            </button>
             <a
               href={LINKEDIN_URL}
               target="_blank"
@@ -30,14 +44,17 @@ const Contact = () => {
             >
               <Linkedin size={18} aria-hidden="true" />
               LinkedIn
+              <span className="sr-only"> {t.common.opensInNewTab}</span>
             </a>
             <a
               href={CV_URL}
               download
+              hrefLang="en"
               className="inline-flex items-center justify-center gap-2 rounded-md border border-white/40 px-6 py-3 font-medium text-white transition-colors hover:bg-white/10"
             >
               <Download size={18} aria-hidden="true" />
-              Download CV
+              {t.common.downloadCv}
+              {t.common.inEnglish && <span className="sr-only"> {t.common.inEnglish}</span>}
             </a>
           </div>
         </div>

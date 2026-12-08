@@ -3,115 +3,95 @@ import { ExternalLink, FileText } from 'lucide-react';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import Section from '@/components/Section';
 import { asset } from '@/lib/site';
+import { useI18n } from '@/i18n/context';
+import type { FigureId, PlaceId, ProjectId } from '@/i18n/types';
 
-type Figure = { src: string; alt: string; caption: string };
-
+// Titles are the documents' own titles (all in English), so they are not translated.
+// Labels, summaries, methods and figure text come from the language files, keyed by id.
 type Project = {
-  id?: string;
-  label: string;
-  context?: string;
+  id: ProjectId;
+  // anchor is the link target for the "See the project" links in Education.tsx.
+  anchor?: string;
   title: string;
-  institution: string;
+  place: PlaceId;
   year: string;
-  summary: string;
-  methods: string[];
-  figures?: Figure[];
-  pdf?: string;
-  url?: string;
+  pdf: string;
+  figures?: { id: FigureId; src: string }[];
 };
 
 type OpenPdf = { src: string; title: string };
 
-// The ids are link targets for the "See the project" links in Education.tsx.
 const dissertations: Project[] = [
   {
-    id: "project-msc-dissertation",
-    label: "MSc Dissertation",
-    context: "Individual research",
+    id: "mscDissertation",
+    anchor: "project-msc-dissertation",
     title: "Commerce and community: Understanding municipal markets as key infrastructures for neighbourhood social capital in Barcelona",
-    institution: "University of Groningen",
+    place: "groningen",
     year: "2025",
-    pdf: asset("pdfs/msc_thesis.pdf"),
-    summary: "Investigated Barcelona's municipal market network as a social infrastructure for neighbourhood social capital, combining non-participant observations, semi-structured interviews, and a participatory focus group with local residents and market professionals. Findings examined how familiarity, routine interaction, and local embeddedness contribute to community cohesion, and produced revitalisation strategies grounded in placemaking and community development approaches.",
-    methods: ["Semi-structured interviews", "Non-participant observation", "Participatory focus group", "Placemaking"]
+    pdf: asset("pdfs/msc_thesis.pdf")
   },
   {
-    id: "project-pre-msc-dissertation",
-    label: "Pre-MSc Dissertation",
-    context: "Individual research",
+    id: "preMscDissertation",
+    anchor: "project-pre-msc-dissertation",
     title: "Addressing soundscape deterioration: Strategies for mitigating noise pollution in areas affected by overtourism",
-    institution: "University of Groningen",
+    place: "groningen",
     year: "2024",
-    url: "https://frw.studenttheses.ub.rug.nl/4664/",
-    summary: "Developed a research-by-design spatial plan to mitigate noise pollution caused by overtourism at the Turó de la Rovira in Barcelona, balancing the well-being needs of residents with the preservation of the site's tourist appeal. Drawing on soundscape frameworks and international case studies, the design combined sound barriers, strategic landscape, and access point modifications as complementary spatial strategies.",
-    methods: ["Research by design", "ArcGIS mapping", "Soundmapping", "Case study analysis"],
+    pdf: asset("pdfs/pre_msc_thesis.pdf"),
     figures: [
-      {
-        src: asset("images/pre-msc/final-design-map.webp"),
-        alt: "ArcGIS map of Turó de la Rovira showing proposed sound barriers and vegetation between the tourist attraction area and the residential area",
-        caption: "Final design map: sound barriers and vegetation between the tourist site and the residential area. ArcGIS, scale 1:1,170."
-      },
-      {
-        src: asset("images/pre-msc/access-points-map.webp"),
-        alt: "ArcGIS map of open and closed access routes, access points and bus stops around Turó de la Rovira",
-        caption: "Access point design map: open and closed routes to the tourist site. ArcGIS, scale 1:4,679."
-      },
-      {
-        src: asset("images/pre-msc/soundmaps.webp"),
-        alt: "Two satellite-based soundmaps of the site recorded on 11 and 16 April 2024, coloured by noise level in decibels",
-        caption: "Soundmaps from field recordings on 11 and 16 April 2024, noise level in dB. Noise Capture app."
-      }
+      { id: "finalDesignMap", src: asset("images/pre-msc/final-design-map.webp") },
+      { id: "accessPointsMap", src: asset("images/pre-msc/access-points-map.webp") },
+      { id: "soundmaps", src: asset("images/pre-msc/soundmaps.webp") }
     ]
   },
   {
-    id: "project-bsc-dissertation",
-    label: "BSc Dissertation",
-    context: "Individual research",
+    id: "bscDissertation",
+    anchor: "project-bsc-dissertation",
     title: "The UN’s Sustainable Development Target 6.5 in Geneva: Transboundary water management in Greater Geneva, a modern case study of hydro diplomacy",
-    institution: "Pompeu Fabra University",
+    place: "upf",
     year: "2023",
-    pdf: asset("pdfs/bsc_disseration.pdf"),
-    summary: "Analysed multi-level water governance frameworks across Switzerland and France, evaluating how institutional structures and stakeholder dynamics shape transboundary cooperation in line with SDG 6.5. Developed practical recommendations for sustainable, cross-border resource management.",
-    methods: ["Multi-level governance analysis", "Stakeholder analysis", "Policy recommendations"]
+    pdf: asset("pdfs/bsc_disseration.pdf")
   }
 ];
 
 const academicProjects: Project[] = [
   {
-    label: "Policy advice",
-    context: "Group project, 4 students",
+    id: "livingLab",
+    anchor: "project-living-lab",
+    title: "Back to our roots: Marketing and engagement handbook for Tuinderij De Heerd",
+    place: "groningen",
+    year: "2025",
+    pdf: asset("pdfs/living_lab.pdf"),
+    figures: [
+      { id: "trifoldOutside", src: asset("images/living-lab/trifold-outside.jpg") },
+      { id: "trifoldInside", src: asset("images/living-lab/trifold-inside.jpg") }
+    ]
+  },
+  {
+    id: "sneek",
     title: "Policy Advice: Sneek’s car-free policy",
-    institution: "University of Groningen",
+    place: "groningen",
     year: "2025",
-    pdf: asset("pdfs/car_free_policy.pdf"),
-    summary: "Policy advice on reducing car traffic in the city centre of Sneek to improve liveability. The group compared three alternatives (zone and time-slot regulation, traffic redirection, and park and ride) in a multi-criteria analysis with a sensitivity analysis, and tested public opinion with a Maptionnaire survey. The advice also includes a stakeholder engagement plan, an impact rating matrix and a management plan. Traffic redirection came out as the most favourable option.",
-    methods: ["Multi-Criteria Analysis (MCA)", "Sensitivity analysis", "Maptionnaire survey", "Stakeholder engagement plan", "Impact rating matrix"]
+    pdf: asset("pdfs/car_free_policy.pdf")
   },
   {
-    label: "Placemaking proposal",
-    context: "Individual project",
+    id: "placemaking",
     title: "New life to vacant spaces through community-centred placemaking: The case of the Hostafrancs market",
-    institution: "University of Groningen",
+    place: "groningen",
     year: "2025",
-    pdf: asset("pdfs/placemaking.pdf"),
-    summary: "Proposal to turn the vacant basement of the Hostafrancs market in Barcelona into a multifunctional community space. Built on placemaking, place attachment and participatory art theory, it sets out a citizen-led process with municipal authorities, market workers, residents and vulnerable groups, using participatory art and co-creation workshops. Includes case studies of redeveloped communal spaces, a stakeholder engagement plan and a scaling-up strategy for other markets.",
-    methods: ["Placemaking", "Participatory art", "Co-creation workshops", "Stakeholder engagement plan", "Case study analysis"]
+    pdf: asset("pdfs/placemaking.pdf")
   },
   {
-    label: "Strategic policy plan",
-    context: "Group project, 5 students",
+    id: "alpineBiodiversity",
     title: "Loss of biodiversity in the Alpine region",
-    institution: "University of Groningen",
+    place: "groningen",
     year: "2025",
-    pdf: asset("pdfs/biodiversity_loss.pdf"),
-    summary: "Strategic policy plan to address biodiversity loss in the Alps by giving the Alpine Convention more executive power through collaboration with the European Union, aiming at a binding environmental treaty for all Alpine countries. The five-step multi-level governance strategy covers problem identification, responsibilities, mandatory tools and incentives, implementation, and evaluation.",
-    methods: ["Multi-level governance", "Stakeholder analysis", "Policy design", "Policy evaluation"]
+    pdf: asset("pdfs/biodiversity_loss.pdf")
   }
 ];
 
-const conferences = [
-  { title: "GeoPromotion", institution: "University of Groningen", year: "2024/2025" },
-  { title: "Youth Forum on Climate in the Mediterranean +25", institution: "Pompeu Fabra University", year: "2020" }
+const conferences: { title: string; place: PlaceId; year: string }[] = [
+  { title: "GeoPromotion", place: "groningen", year: "2024/2025" },
+  { title: "Youth Forum on Climate in the Mediterranean +25", place: "upf", year: "2020" }
 ];
 
 const GroupHeading = ({ children, first }: { children: React.ReactNode; first?: boolean }) => (
@@ -120,7 +100,74 @@ const GroupHeading = ({ children, first }: { children: React.ReactNode; first?: 
   </h3>
 );
 
+const ProjectCard = ({ project, onOpen }: { project: Project; onOpen: (pdf: OpenPdf) => void }) => {
+  const { t } = useI18n();
+  const text = t.projects.items[project.id];
+
+  return (
+    <article
+      id={project.anchor}
+      className="grid gap-4 rounded-xl border border-line bg-white p-6 md:grid-cols-[180px_1fr] md:gap-8 md:p-8"
+    >
+      <div>
+        <p className="font-semibold text-forest">{text.label}</p>
+        <p className="mt-1 text-sm text-ink-muted">{t.places[project.place].name}</p>
+        <p className="mt-1 text-sm text-ink-muted">{project.year}</p>
+        <p className="mt-1 text-sm text-ink-muted">{text.context}</p>
+      </div>
+      <div className="min-w-0">
+        <h4 lang="en" className="font-serif text-xl font-semibold leading-snug text-ink">{project.title}</h4>
+        <p className="mt-3 max-w-prose text-justify hyphens-auto leading-relaxed text-ink-muted">{text.summary}</p>
+
+        {project.figures && (
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {project.figures.map((fig) => {
+              const figText = t.projects.figures[fig.id];
+              return (
+                <figure key={fig.id} className="overflow-hidden rounded-lg border border-line bg-white">
+                  <a href={fig.src} target="_blank" rel="noopener noreferrer" className="block">
+                    <img
+                      src={fig.src}
+                      alt={figText.alt}
+                      loading="lazy"
+                      className="aspect-[4/3] w-full bg-white object-contain transition-opacity hover:opacity-90"
+                    />
+                  </a>
+                  <figcaption className="border-t border-line px-3 py-2 text-xs leading-relaxed text-ink-muted">
+                    {figText.caption}
+                  </figcaption>
+                </figure>
+              );
+            })}
+          </div>
+        )}
+
+        <ul className="mt-5 flex flex-wrap gap-2" aria-label={t.projects.methodsLabel}>
+          {text.methods.map((method) => (
+            <li key={method} className="rounded-full bg-sage-light px-3 py-1.5 text-sm text-forest">
+              {method}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-5">
+          <button
+            type="button"
+            className="inline-flex items-center gap-2 font-medium text-forest underline-offset-4 hover:underline"
+            onClick={() => onOpen({ src: project.pdf, title: project.title })}
+          >
+            <FileText size={18} aria-hidden="true" />
+            {t.projects.readDocument}
+            {t.common.inEnglish && <span className="font-normal text-ink-muted">{t.common.inEnglish}</span>}
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+};
+
 const Projects = () => {
+  const { t } = useI18n();
   const [openPdf, setOpenPdf] = useState<OpenPdf | null>(null);
 
   // A history entry per open viewer lets the browser back button close it on mobile.
@@ -137,107 +184,29 @@ const Projects = () => {
     if (window.history.state?.pdfOpen) window.history.back();
   };
 
-  const DocumentAction = ({ project }: { project: Project }) => {
-    const className =
-      "inline-flex items-center gap-2 font-medium text-forest underline-offset-4 hover:underline";
-    if (project.pdf) {
-      return (
-        <button
-          type="button"
-          className={className}
-          onClick={() => setOpenPdf({ src: project.pdf!, title: project.title })}
-        >
-          <FileText size={18} aria-hidden="true" />
-          Read document
-        </button>
-      );
-    }
-    if (project.url) {
-      return (
-        <a href={project.url} target="_blank" rel="noopener noreferrer" className={className}>
-          <ExternalLink size={18} aria-hidden="true" />
-          Read document
-          <span className="sr-only">(opens in a new tab)</span>
-        </a>
-      );
-    }
-    return null;
-  };
-
-  const ProjectCard = ({ project }: { project: Project }) => (
-    <article
-      id={project.id}
-      className="grid gap-4 rounded-xl border border-line bg-white p-6 md:grid-cols-[180px_1fr] md:gap-8 md:p-8"
-    >
-      <div>
-        <p className="font-semibold text-forest">{project.label}</p>
-        <p className="mt-1 text-sm text-ink-muted">
-          {project.year} · {project.institution}
-        </p>
-        {project.context && <p className="mt-1 text-sm text-ink-muted">{project.context}</p>}
-      </div>
-      <div className="min-w-0">
-        <h4 className="font-serif text-xl font-semibold leading-snug text-ink">{project.title}</h4>
-        <p className="mt-3 max-w-prose leading-relaxed text-ink-muted">{project.summary}</p>
-
-        {project.figures && (
-          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {project.figures.map((fig) => (
-              <figure key={fig.src} className="overflow-hidden rounded-lg border border-line bg-white">
-                <a href={fig.src} target="_blank" rel="noopener noreferrer" className="block">
-                  <img
-                    src={fig.src}
-                    alt={fig.alt}
-                    loading="lazy"
-                    className="aspect-[4/3] w-full bg-white object-contain transition-opacity hover:opacity-90"
-                  />
-                </a>
-                <figcaption className="border-t border-line px-3 py-2 text-xs leading-relaxed text-ink-muted">
-                  {fig.caption}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        )}
-
-        <ul className="mt-5 flex flex-wrap gap-2" aria-label="Methods and tools">
-          {project.methods.map((method) => (
-            <li key={method} className="rounded-full bg-sage-light px-3 py-1.5 text-sm text-forest">
-              {method}
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-5">
-          <DocumentAction project={project} />
-        </div>
-      </div>
-    </article>
-  );
-
   return (
-    <Section id="projects" eyebrow="Projects" title="Research & academic work" tone="paper">
-      <GroupHeading first>Dissertations</GroupHeading>
+    <Section id="projects" eyebrow={t.nav.sections.projects} title={t.projects.title}>
+      <GroupHeading first>{t.projects.dissertations}</GroupHeading>
       <div className="space-y-6">
         {dissertations.map((project) => (
-          <ProjectCard key={project.title} project={project} />
+          <ProjectCard key={project.id} project={project} onOpen={setOpenPdf} />
         ))}
       </div>
 
-      <GroupHeading>Academic projects</GroupHeading>
+      <GroupHeading>{t.projects.academicProjects}</GroupHeading>
       <div className="space-y-6">
         {academicProjects.map((project) => (
-          <ProjectCard key={project.title} project={project} />
+          <ProjectCard key={project.id} project={project} onOpen={setOpenPdf} />
         ))}
       </div>
 
-      <GroupHeading>Conferences</GroupHeading>
+      <GroupHeading>{t.projects.conferences}</GroupHeading>
       <ul className="divide-y divide-line rounded-xl border border-line bg-white">
         {conferences.map((conf) => (
           <li key={conf.title} className="flex flex-col gap-1 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="font-medium text-ink">{conf.title}</p>
-              <p className="text-sm text-ink-muted">{conf.institution}</p>
+              <p lang="en" className="font-medium text-ink">{conf.title}</p>
+              <p className="text-sm text-ink-muted">{t.places[conf.place].name}</p>
             </div>
             <p className="text-sm font-medium text-forest">{conf.year}</p>
           </li>
@@ -246,7 +215,7 @@ const Projects = () => {
 
       <Dialog open={!!openPdf} onOpenChange={(open) => !open && closeViewer()}>
         <DialogContent className="flex h-[90vh] w-[95vw] max-w-5xl flex-col gap-3 p-4 sm:p-6">
-          <DialogTitle className="pr-8 font-serif text-lg leading-snug text-ink">{openPdf?.title}</DialogTitle>
+          <DialogTitle lang="en" className="pr-8 font-serif text-lg leading-snug text-ink">{openPdf?.title}</DialogTitle>
           {openPdf && (
             <>
               <iframe
@@ -261,7 +230,7 @@ const Projects = () => {
                 className="inline-flex items-center gap-2 self-start text-sm font-medium text-forest underline-offset-4 hover:underline"
               >
                 <ExternalLink size={16} aria-hidden="true" />
-                Open in a new tab
+                {t.projects.openInNewTab}
               </a>
             </>
           )}

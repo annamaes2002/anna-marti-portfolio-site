@@ -3,66 +3,108 @@ import { ExternalLink, FileText } from 'lucide-react';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import Section from '@/components/Section';
 
+type Figure = { src: string; alt: string; caption: string };
+
 type Project = {
-  label?: string;
+  id?: string;
+  label: string;
+  context?: string;
   title: string;
   institution: string;
   year: string;
-  summary?: string;
+  summary: string;
+  methods: string[];
+  figures?: Figure[];
   pdf?: string;
   url?: string;
 };
 
 type OpenPdf = { src: string; title: string };
 
+// The ids are link targets for the "See the project" links in Education.tsx.
 const dissertations: Project[] = [
   {
+    id: "project-msc-dissertation",
     label: "MSc Dissertation",
+    context: "Individual research",
     title: "Commerce and community: Understanding municipal markets as key infrastructures for neighbourhood social capital in Barcelona",
     institution: "University of Groningen",
+    year: "2025",
     pdf: "/pdfs/msc_thesis.pdf",
     summary: "Investigated Barcelona's municipal market network as a social infrastructure for neighbourhood social capital, combining non-participant observations, semi-structured interviews, and a participatory focus group with local residents and market professionals. Findings examined how familiarity, routine interaction, and local embeddedness contribute to community cohesion, and produced revitalisation strategies grounded in placemaking and community development approaches.",
-    year: "2025"
+    methods: ["Semi-structured interviews", "Non-participant observation", "Participatory focus group", "Placemaking"]
   },
   {
+    id: "project-pre-msc-dissertation",
     label: "Pre-MSc Dissertation",
+    context: "Individual research",
     title: "Addressing soundscape deterioration: Strategies for mitigating noise pollution in areas affected by overtourism",
     institution: "University of Groningen",
+    year: "2024",
     url: "https://frw.studenttheses.ub.rug.nl/4664/",
     summary: "Developed a research-by-design spatial plan to mitigate noise pollution caused by overtourism at the Turó de la Rovira in Barcelona, balancing the well-being needs of residents with the preservation of the site's tourist appeal. Drawing on soundscape frameworks and international case studies, the design combined sound barriers, strategic landscape, and access point modifications as complementary spatial strategies.",
-    year: "2024"
+    methods: ["Research by design", "ArcGIS mapping", "Soundmapping", "Case study analysis"],
+    figures: [
+      {
+        src: "/images/pre-msc/final-design-map.webp",
+        alt: "ArcGIS map of Turó de la Rovira showing proposed sound barriers and vegetation between the tourist attraction area and the residential area",
+        caption: "Final design map: sound barriers and vegetation between the tourist site and the residential area. ArcGIS, scale 1:1,170."
+      },
+      {
+        src: "/images/pre-msc/access-points-map.webp",
+        alt: "ArcGIS map of open and closed access routes, access points and bus stops around Turó de la Rovira",
+        caption: "Access point design map: open and closed routes to the tourist site. ArcGIS, scale 1:4,679."
+      },
+      {
+        src: "/images/pre-msc/soundmaps.webp",
+        alt: "Two satellite-based soundmaps of the site recorded on 11 and 16 April 2024, coloured by noise level in decibels",
+        caption: "Soundmaps from field recordings on 11 and 16 April 2024, noise level in dB. Noise Capture app."
+      }
+    ]
   },
   {
+    id: "project-bsc-dissertation",
     label: "BSc Dissertation",
+    context: "Individual research",
     title: "The UN’s Sustainable Development Target 6.5 in Geneva: Transboundary water management in Greater Geneva, a modern case study of hydro diplomacy",
     institution: "Pompeu Fabra University",
+    year: "2023",
     pdf: "/pdfs/bsc_disseration.pdf",
     summary: "Analysed multi-level water governance frameworks across Switzerland and France, evaluating how institutional structures and stakeholder dynamics shape transboundary cooperation in line with SDG 6.5. Developed practical recommendations for sustainable, cross-border resource management.",
-    year: "2023"
+    methods: ["Multi-level governance analysis", "Stakeholder analysis", "Policy recommendations"]
   }
 ];
 
 const academicProjects: Project[] = [
   {
+    label: "Policy advice",
+    context: "Group project, 4 students",
     title: "Policy Advice: Sneek’s car-free policy",
     institution: "University of Groningen",
+    year: "2025",
     pdf: "/pdfs/car_free_policy.pdf",
-    summary: "CBA/MCA evaluation of mobility, environment, and social equity trade-offs.",
-    year: "2025"
+    summary: "Policy advice on reducing car traffic in the city centre of Sneek to improve liveability. The group compared three alternatives (zone and time-slot regulation, traffic redirection, and park and ride) in a multi-criteria analysis with a sensitivity analysis, and tested public opinion with a Maptionnaire survey. The advice also includes a stakeholder engagement plan, an impact rating matrix and a management plan. Traffic redirection came out as the most favourable option.",
+    methods: ["Multi-Criteria Analysis (MCA)", "Sensitivity analysis", "Maptionnaire survey", "Stakeholder engagement plan", "Impact rating matrix"]
   },
   {
+    label: "Placemaking proposal",
+    context: "Individual project",
     title: "New life to vacant spaces through community-centred placemaking: The case of the Hostafrancs market",
     institution: "University of Groningen",
+    year: "2025",
     pdf: "/pdfs/placemaking.pdf",
-    summary: "Participatory planning and stakeholder engagement analysis.",
-    year: "2025"
+    summary: "Proposal to turn the vacant basement of the Hostafrancs market in Barcelona into a multifunctional community space. Built on placemaking, place attachment and participatory art theory, it sets out a citizen-led process with municipal authorities, market workers, residents and vulnerable groups, using participatory art and co-creation workshops. Includes case studies of redeveloped communal spaces, a stakeholder engagement plan and a scaling-up strategy for other markets.",
+    methods: ["Placemaking", "Participatory art", "Co-creation workshops", "Stakeholder engagement plan", "Case study analysis"]
   },
   {
+    label: "Strategic policy plan",
+    context: "Group project, 5 students",
     title: "Loss of biodiversity in the Alpine region",
     institution: "University of Groningen",
+    year: "2025",
     pdf: "/pdfs/biodiversity_loss.pdf",
-    summary: "EIA frameworks applied to conservation policy assessment.",
-    year: "2025"
+    summary: "Strategic policy plan to address biodiversity loss in the Alps by giving the Alpine Convention more executive power through collaboration with the European Union, aiming at a binding environmental treaty for all Alpine countries. The five-step multi-level governance strategy covers problem identification, responsibilities, mandatory tools and incentives, implementation, and evaluation.",
+    methods: ["Multi-level governance", "Stakeholder analysis", "Policy design", "Policy evaluation"]
   }
 ];
 
@@ -70,6 +112,12 @@ const conferences = [
   { title: "GeoPromotion", institution: "University of Groningen", year: "2024/2025" },
   { title: "Youth Forum on Climate in the Mediterranean +25", institution: "Pompeu Fabra University", year: "2020" }
 ];
+
+const GroupHeading = ({ children, first }: { children: React.ReactNode; first?: boolean }) => (
+  <h3 className={`mb-6 text-sm font-semibold uppercase tracking-[0.14em] text-ink-muted ${first ? '' : 'mt-12'}`}>
+    {children}
+  </h3>
+);
 
 const Projects = () => {
   const [openPdf, setOpenPdf] = useState<OpenPdf | null>(null);
@@ -115,51 +163,74 @@ const Projects = () => {
     return null;
   };
 
+  const ProjectCard = ({ project }: { project: Project }) => (
+    <article
+      id={project.id}
+      className="grid gap-4 rounded-xl border border-line bg-white p-6 md:grid-cols-[180px_1fr] md:gap-8 md:p-8"
+    >
+      <div>
+        <p className="font-semibold text-forest">{project.label}</p>
+        <p className="mt-1 text-sm text-ink-muted">
+          {project.year} · {project.institution}
+        </p>
+        {project.context && <p className="mt-1 text-sm text-ink-muted">{project.context}</p>}
+      </div>
+      <div className="min-w-0">
+        <h4 className="font-serif text-xl font-semibold leading-snug text-ink">{project.title}</h4>
+        <p className="mt-3 max-w-prose leading-relaxed text-ink-muted">{project.summary}</p>
+
+        {project.figures && (
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {project.figures.map((fig) => (
+              <figure key={fig.src} className="overflow-hidden rounded-lg border border-line bg-white">
+                <a href={fig.src} target="_blank" rel="noopener noreferrer" className="block">
+                  <img
+                    src={fig.src}
+                    alt={fig.alt}
+                    loading="lazy"
+                    className="aspect-[4/3] w-full bg-white object-contain transition-opacity hover:opacity-90"
+                  />
+                </a>
+                <figcaption className="border-t border-line px-3 py-2 text-xs leading-relaxed text-ink-muted">
+                  {fig.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+
+        <ul className="mt-5 flex flex-wrap gap-2" aria-label="Methods and tools">
+          {project.methods.map((method) => (
+            <li key={method} className="rounded-full bg-sage-light px-3 py-1.5 text-sm text-forest">
+              {method}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-5">
+          <DocumentAction project={project} />
+        </div>
+      </div>
+    </article>
+  );
+
   return (
     <Section id="projects" eyebrow="Projects" title="Research & academic work" tone="paper">
-      <h3 className="mb-6 text-sm font-semibold uppercase tracking-[0.14em] text-ink-muted">Dissertations</h3>
+      <GroupHeading first>Dissertations</GroupHeading>
       <div className="space-y-6">
         {dissertations.map((project) => (
-          <article
-            key={project.title}
-            className="grid gap-4 rounded-xl border border-line bg-white p-6 md:grid-cols-[180px_1fr] md:gap-8 md:p-8"
-          >
-            <div>
-              <p className="font-semibold text-forest">{project.label}</p>
-              <p className="mt-1 text-sm text-ink-muted">
-                {project.year} · {project.institution}
-              </p>
-            </div>
-            <div>
-              <h4 className="font-serif text-xl font-semibold leading-snug text-ink">{project.title}</h4>
-              <p className="mt-3 max-w-prose leading-relaxed text-ink-muted">{project.summary}</p>
-              <div className="mt-5">
-                <DocumentAction project={project} />
-              </div>
-            </div>
-          </article>
+          <ProjectCard key={project.title} project={project} />
         ))}
       </div>
 
-      <h3 className="mb-6 mt-12 text-sm font-semibold uppercase tracking-[0.14em] text-ink-muted">
-        Other academic projects
-      </h3>
-      <div className="grid gap-6 md:grid-cols-3">
+      <GroupHeading>Academic projects</GroupHeading>
+      <div className="space-y-6">
         {academicProjects.map((project) => (
-          <article key={project.title} className="flex flex-col rounded-xl border border-line bg-white p-6">
-            <p className="text-sm text-ink-muted">
-              {project.year} · {project.institution}
-            </p>
-            <h4 className="mt-2 font-serif text-lg font-semibold leading-snug text-ink">{project.title}</h4>
-            <p className="mt-3 flex-1 text-ink-muted">{project.summary}</p>
-            <div className="mt-5">
-              <DocumentAction project={project} />
-            </div>
-          </article>
+          <ProjectCard key={project.title} project={project} />
         ))}
       </div>
 
-      <h3 className="mb-6 mt-12 text-sm font-semibold uppercase tracking-[0.14em] text-ink-muted">Conferences</h3>
+      <GroupHeading>Conferences</GroupHeading>
       <ul className="divide-y divide-line rounded-xl border border-line bg-white">
         {conferences.map((conf) => (
           <li key={conf.title} className="flex flex-col gap-1 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">

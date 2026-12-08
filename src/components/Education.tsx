@@ -1,5 +1,5 @@
 import React from 'react';
-import { ExternalLink, FileText } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
 import Section from '@/components/Section';
 
 const UPF_SUBJECTS =
@@ -9,7 +9,6 @@ const UPF_SUBJECTS =
 const ocasys = (code: string) => `https://ocasys.rug.nl/2024-2025/catalog/course/${code}`;
 
 type Course = { name: string; url: string; description?: string };
-type Figure = { src: string; alt: string; caption: string };
 
 type Degree = {
   degree: string;
@@ -17,10 +16,9 @@ type Degree = {
   period: string;
   grade?: string;
   focus?: string;
-  dissertation?: { title: string; supervisor?: string; url: string; external?: boolean };
-  methods?: string[];
+  // projectId matches the id of the dissertation card in Projects.tsx.
+  dissertation?: { title: string; supervisor?: string; projectId: string };
   courses: Course[];
-  figures?: Figure[];
 };
 
 const education: Degree[] = [
@@ -33,33 +31,23 @@ const education: Degree[] = [
     dissertation: {
       title: "Commerce and community: Understanding municipal markets as key infrastructures for neighbourhood social capital in Barcelona",
       supervisor: "Gwenda van der Vaart",
-      url: "/pdfs/msc_thesis.pdf"
+      projectId: "project-msc-dissertation"
     },
-    methods: [
-      "Cost-Benefit Analysis (CBA)",
-      "Multi-Criteria Analysis (MCA)",
-      "MCCBA",
-      "Environmental Impact Assessment",
-      "Semi-structured interviews",
-      "Non-participant observation",
-      "Participatory focus groups",
-      "Stakeholder engagement"
-    ],
     courses: [
       {
         name: "Impact Assessment & Policy Evaluation",
         url: ocasys("GEMIAPE"),
-        description: "Social and environmental impact assessment, societal cost-benefit analysis, multi-criteria analysis and the mixed MCCBA method, applied to infrastructure, housing, energy and climate policy."
+        description: "How planners use impact and evaluation studies to deal with complexity and uncertainty. Covers social and environmental impact assessment, societal cost-benefit analysis (CBA), multi-criteria analysis (MCA) and the mixed MCCBA method, applied to infrastructure, housing, energy and climate adaptation policy, and ex-post evaluation of realised plans."
       },
       {
         name: "Living Lab Sustainable Places",
         url: ocasys("GEMLLSP"),
-        description: "Team project for a real municipal client: socio-spatial data, policy documents, stakeholder meetings and site visits combined into a policy advice."
+        description: "Team project for a real municipal client. Socio-spatial data, policy documents, client and stakeholder meetings, and site exploration feed into a policy advice with a vision for a more sustainable place. Assessed on the team advice, a presentation and an individual reflective essay."
       },
       {
         name: "Revitalising Neighbourhoods",
         url: ocasys("GEMRN"),
-        description: "Urban renewal policy, the roles of public, private and civic actors, and the concepts of liveability, well-being and gentrification."
+        description: "Urban renewal policy and its effect on residents. Covers which interventions help revitalise neighbourhoods, how public, private and civic actors work together, and how liveability, well-being and gentrification are used to analyse neighbourhood change, comparing Dutch practice with other countries."
       }
     ]
   },
@@ -71,47 +59,28 @@ const education: Degree[] = [
     dissertation: {
       title: "Addressing soundscape deterioration: Strategies for mitigating noise pollution in areas affected by overtourism",
       supervisor: "Özlem Altinkaya-Genel, PhD",
-      url: "https://frw.studenttheses.ub.rug.nl/4664/",
-      external: true
+      projectId: "project-pre-msc-dissertation"
     },
-    methods: ["Research by design", "ArcGIS mapping", "Soundmapping", "Statistics in R", "Case study analysis"],
     courses: [
       {
         name: "Statistics",
         url: ocasys("GESTAT1"),
-        description: "Descriptive and inferential statistics, including spatial sampling, t-tests and non-parametric tests, carried out in R."
+        description: "Selecting, applying and interpreting descriptive and inferential statistics: levels of measurement, spatial sampling, measures of centrality and dispersion, z-tests, t-tests and their non-parametric alternatives, and research data management. Carried out in R."
       },
       {
         name: "Methods for Academic Research",
         url: ocasys("GEASRM"),
-        description: "The full quantitative research cycle: designing, collecting, managing and analysing data, and reporting the results."
+        description: "The full quantitative research cycle: designing a study, collecting, managing and analysing data, and reporting and discussing results in an academic way, through individual and group assignments."
       },
       {
         name: "Urbanism & Planning",
         url: ocasys("GESP1"),
-        description: "The history and evolution of cities, and the origins of spatial planning as a discipline."
+        description: "The history and evolution of cities from the first settlements to the contemporary urban world, and the origins of spatial planning as a discipline."
       },
       {
         name: "People, Place and Culture",
         url: ocasys("GEPPLCUL"),
-        description: "Cultural geography: glocalisation, community development and everyday geographies of exclusion, with a group study of a contested case."
-      }
-    ],
-    figures: [
-      {
-        src: "/images/pre-msc/final-design-map.webp",
-        alt: "ArcGIS map of Turó de la Rovira showing proposed sound barriers and vegetation between the tourist attraction area and the residential area",
-        caption: "Final design map: sound barriers and vegetation between the tourist site and the residential area. ArcGIS, scale 1:1,170."
-      },
-      {
-        src: "/images/pre-msc/access-points-map.webp",
-        alt: "ArcGIS map of open and closed access routes, access points and bus stops around Turó de la Rovira",
-        caption: "Access point design map: open and closed routes to the tourist site. ArcGIS, scale 1:4,679."
-      },
-      {
-        src: "/images/pre-msc/soundmaps.webp",
-        alt: "Two satellite-based soundmaps of the site recorded on 11 and 16 April 2024, coloured by noise level in decibels",
-        caption: "Soundmaps from field recordings on 11 and 16 April 2024, noise level in dB. Noise Capture app."
+        description: "Cultural geography: glocalisation, community development in a globalising world, and everyday geographies of exclusion. Includes a group research project on a contested geographical case."
       }
     ]
   },
@@ -129,9 +98,8 @@ const education: Degree[] = [
     grade: "Average grade: 8.4",
     dissertation: {
       title: "The UN’s Sustainable Development Target 6.5 in Geneva: Transboundary water management in Greater Geneva, a modern case study of hydro diplomacy",
-      url: "/pdfs/bsc_disseration.pdf"
+      projectId: "project-bsc-dissertation"
     },
-    methods: ["Multi-level governance analysis", "Stakeholder analysis", "Data analysis"],
     courses: [
       { name: "International Environmental Law", url: UPF_SUBJECTS },
       { name: "International Relations", url: UPF_SUBJECTS },
@@ -165,64 +133,20 @@ const Education = () => {
               {edu.focus && <p className="mt-3 max-w-prose text-ink-muted">{edu.focus}</p>}
 
               {edu.dissertation && (
-                <div className="mt-6 rounded-lg border-l-4 border-forest bg-paper px-5 py-4">
-                  <SubHeading>Dissertation</SubHeading>
-                  <p className="mt-2 font-serif text-lg font-semibold leading-snug text-ink">
-                    {edu.dissertation.title}
+                <div className="mt-5 border-l-4 border-forest pl-4">
+                  <p className="text-sm text-ink-muted">
+                    <span className="font-semibold text-ink">Dissertation:</span> {edu.dissertation.title}
                   </p>
                   {edu.dissertation.supervisor && (
                     <p className="mt-1 text-sm text-ink-muted">Supervisor: {edu.dissertation.supervisor}</p>
                   )}
                   <a
-                    href={edu.dissertation.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-forest underline-offset-4 hover:underline"
+                    href={`#${edu.dissertation.projectId}`}
+                    className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-forest underline-offset-4 hover:underline"
                   >
-                    {edu.dissertation.external ? (
-                      <ExternalLink size={16} aria-hidden="true" />
-                    ) : (
-                      <FileText size={16} aria-hidden="true" />
-                    )}
-                    Read the dissertation
-                    <span className="sr-only">(opens in a new tab)</span>
+                    <ArrowDown size={14} aria-hidden="true" />
+                    See the project
                   </a>
-                </div>
-              )}
-
-              {edu.figures && (
-                <div className="mt-6">
-                  <SubHeading>Map work</SubHeading>
-                  <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    {edu.figures.map((fig) => (
-                      <figure key={fig.src} className="overflow-hidden rounded-lg border border-line bg-white">
-                        <a href={fig.src} target="_blank" rel="noopener noreferrer" className="block">
-                          <img
-                            src={fig.src}
-                            alt={fig.alt}
-                            loading="lazy"
-                            className="aspect-[4/3] w-full bg-white object-contain transition-opacity hover:opacity-90"
-                          />
-                        </a>
-                        <figcaption className="border-t border-line px-3 py-2 text-xs leading-relaxed text-ink-muted">
-                          {fig.caption}
-                        </figcaption>
-                      </figure>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {edu.methods && (
-                <div className="mt-6">
-                  <SubHeading>Methods & tools</SubHeading>
-                  <ul className="mt-3 flex flex-wrap gap-2">
-                    {edu.methods.map((method) => (
-                      <li key={method} className="rounded-full bg-sage-light px-3 py-1.5 text-sm text-forest">
-                        {method}
-                      </li>
-                    ))}
-                  </ul>
                 </div>
               )}
 
@@ -230,7 +154,7 @@ const Education = () => {
                 <div className="mt-6">
                   <SubHeading>Selected courses</SubHeading>
                   <ul
-                    className={`mt-3 grid gap-x-8 gap-y-4 ${
+                    className={`mt-3 grid gap-x-8 gap-y-5 ${
                       edu.courses.some((c) => c.description) ? 'lg:grid-cols-2' : 'sm:grid-cols-2'
                     }`}
                   >

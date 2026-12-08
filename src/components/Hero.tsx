@@ -1,5 +1,5 @@
 import { Download, Linkedin, Mail, MapPin } from 'lucide-react';
-import { CV_URL, EMAIL, LINKEDIN_URL } from '@/lib/site';
+import { asset, CV_URL, EMAIL, LINKEDIN_URL } from '@/lib/site';
 import Section from '@/components/Section';
 
 const facts = [
@@ -60,7 +60,7 @@ const Hero = () => {
 
           <div className="mx-auto w-full max-w-xs motion-safe:animate-fade-in">
             <img
-              src="/images/anna-marti-estape.png"
+              src={asset('images/anna-marti-estape.png')}
               alt="Portrait of Anna Martí Estapé"
               className="aspect-[4/5] w-full rounded-2xl object-cover shadow-lg ring-1 ring-line"
             />

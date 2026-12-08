@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ExternalLink, FileText } from 'lucide-react';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import Section from '@/components/Section';
+import { asset } from '@/lib/site';
 
 type Figure = { src: string; alt: string; caption: string };
 
@@ -30,7 +31,7 @@ const dissertations: Project[] = [
     title: "Commerce and community: Understanding municipal markets as key infrastructures for neighbourhood social capital in Barcelona",
     institution: "University of Groningen",
     year: "2025",
-    pdf: "/pdfs/msc_thesis.pdf",
+    pdf: asset("pdfs/msc_thesis.pdf"),
     summary: "Investigated Barcelona's municipal market network as a social infrastructure for neighbourhood social capital, combining non-participant observations, semi-structured interviews, and a participatory focus group with local residents and market professionals. Findings examined how familiarity, routine interaction, and local embeddedness contribute to community cohesion, and produced revitalisation strategies grounded in placemaking and community development approaches.",
     methods: ["Semi-structured interviews", "Non-participant observation", "Participatory focus group", "Placemaking"]
   },
@@ -46,17 +47,17 @@ const dissertations: Project[] = [
     methods: ["Research by design", "ArcGIS mapping", "Soundmapping", "Case study analysis"],
     figures: [
       {
-        src: "/images/pre-msc/final-design-map.webp",
+        src: asset("images/pre-msc/final-design-map.webp"),
         alt: "ArcGIS map of Turó de la Rovira showing proposed sound barriers and vegetation between the tourist attraction area and the residential area",
         caption: "Final design map: sound barriers and vegetation between the tourist site and the residential area. ArcGIS, scale 1:1,170."
       },
       {
-        src: "/images/pre-msc/access-points-map.webp",
+        src: asset("images/pre-msc/access-points-map.webp"),
         alt: "ArcGIS map of open and closed access routes, access points and bus stops around Turó de la Rovira",
         caption: "Access point design map: open and closed routes to the tourist site. ArcGIS, scale 1:4,679."
       },
       {
-        src: "/images/pre-msc/soundmaps.webp",
+        src: asset("images/pre-msc/soundmaps.webp"),
         alt: "Two satellite-based soundmaps of the site recorded on 11 and 16 April 2024, coloured by noise level in decibels",
         caption: "Soundmaps from field recordings on 11 and 16 April 2024, noise level in dB. Noise Capture app."
       }
@@ -69,7 +70,7 @@ const dissertations: Project[] = [
     title: "The UN’s Sustainable Development Target 6.5 in Geneva: Transboundary water management in Greater Geneva, a modern case study of hydro diplomacy",
     institution: "Pompeu Fabra University",
     year: "2023",
-    pdf: "/pdfs/bsc_disseration.pdf",
+    pdf: asset("pdfs/bsc_disseration.pdf"),
     summary: "Analysed multi-level water governance frameworks across Switzerland and France, evaluating how institutional structures and stakeholder dynamics shape transboundary cooperation in line with SDG 6.5. Developed practical recommendations for sustainable, cross-border resource management.",
     methods: ["Multi-level governance analysis", "Stakeholder analysis", "Policy recommendations"]
   }
@@ -82,7 +83,7 @@ const academicProjects: Project[] = [
     title: "Policy Advice: Sneek’s car-free policy",
     institution: "University of Groningen",
     year: "2025",
-    pdf: "/pdfs/car_free_policy.pdf",
+    pdf: asset("pdfs/car_free_policy.pdf"),
     summary: "Policy advice on reducing car traffic in the city centre of Sneek to improve liveability. The group compared three alternatives (zone and time-slot regulation, traffic redirection, and park and ride) in a multi-criteria analysis with a sensitivity analysis, and tested public opinion with a Maptionnaire survey. The advice also includes a stakeholder engagement plan, an impact rating matrix and a management plan. Traffic redirection came out as the most favourable option.",
     methods: ["Multi-Criteria Analysis (MCA)", "Sensitivity analysis", "Maptionnaire survey", "Stakeholder engagement plan", "Impact rating matrix"]
   },
@@ -92,7 +93,7 @@ const academicProjects: Project[] = [
     title: "New life to vacant spaces through community-centred placemaking: The case of the Hostafrancs market",
     institution: "University of Groningen",
     year: "2025",
-    pdf: "/pdfs/placemaking.pdf",
+    pdf: asset("pdfs/placemaking.pdf"),
     summary: "Proposal to turn the vacant basement of the Hostafrancs market in Barcelona into a multifunctional community space. Built on placemaking, place attachment and participatory art theory, it sets out a citizen-led process with municipal authorities, market workers, residents and vulnerable groups, using participatory art and co-creation workshops. Includes case studies of redeveloped communal spaces, a stakeholder engagement plan and a scaling-up strategy for other markets.",
     methods: ["Placemaking", "Participatory art", "Co-creation workshops", "Stakeholder engagement plan", "Case study analysis"]
   },
@@ -102,7 +103,7 @@ const academicProjects: Project[] = [
     title: "Loss of biodiversity in the Alpine region",
     institution: "University of Groningen",
     year: "2025",
-    pdf: "/pdfs/biodiversity_loss.pdf",
+    pdf: asset("pdfs/biodiversity_loss.pdf"),
     summary: "Strategic policy plan to address biodiversity loss in the Alps by giving the Alpine Convention more executive power through collaboration with the European Union, aiming at a binding environmental treaty for all Alpine countries. The five-step multi-level governance strategy covers problem identification, responsibilities, mandatory tools and incentives, implementation, and evaluation.",
     methods: ["Multi-level governance", "Stakeholder analysis", "Policy design", "Policy evaluation"]
   }

@@ -1,4 +1,3 @@
-import React from 'react';
 import { Download, Linkedin, Mail } from 'lucide-react';
 import { CV_URL, EMAIL, LINKEDIN_URL } from '@/lib/site';
 

@@ -1,14 +1,8 @@
 import type { Config } from "tailwindcss";
+import animate from "tailwindcss-animate";
 
 export default {
-  darkMode: ["class"],
-  content: [
-    "./pages/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-    "./app/**/*.{ts,tsx}",
-    "./src/**/*.{ts,tsx}",
-  ],
-  prefix: "",
+  content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     container: {
       center: true,
@@ -19,13 +13,6 @@ export default {
     },
     extend: {
       colors: {
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
-        primary: "#8BA888",
-        secondary: "#8ba88880",
-        "text-primary": "#2C3338",
-        accent: "#6B8F71",
-        border: "#E2E8F0",
         // Text colours below are checked against paper and white at 4.5:1 or more (WCAG 1.4.3).
         ink: {
           DEFAULT: "#1C2B24",
@@ -60,5 +47,5 @@ export default {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [animate],
 } satisfies Config;

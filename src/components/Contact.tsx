@@ -1,37 +1,54 @@
-
 import React from 'react';
-import { Mail, Link } from 'lucide-react';
+import { Download, Linkedin, Mail } from 'lucide-react';
+import { CV_URL, EMAIL, LINKEDIN_URL } from '@/lib/site';
 
 const Contact = () => {
   return (
-    <section className="py-20 bg-white" id="contact">
-      <div className="container mx-auto px-6">
-        <h2 className="text-3xl font-bold mb-12 text-text-primary">Contact</h2>
-        <div className="max-w-2xl mx-auto text-center space-y-8 animate-fade-in">
-          <p className="text-lg text-gray-600">
-            Feel free to reach out for collaborations or opportunities!
+    <>
+      <section id="contact" aria-labelledby="contact-heading" className="bg-ink py-14 text-white md:py-20">
+        <div className="container max-w-3xl text-center">
+          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-sage">Contact</p>
+          <h2 id="contact-heading" className="mt-3 font-serif text-3xl font-semibold md:text-4xl">
+            Let's work together
+          </h2>
+          <p className="mx-auto mt-5 max-w-prose text-lg leading-relaxed text-white/80">
+            I am looking for graduate roles in urban planning, social impact, or sustainability
+            consulting. Feel free to reach out for collaborations or opportunities.
           </p>
-          <div className="flex flex-col md:flex-row justify-center gap-6">
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <a
-              href="mailto:annamaes2002@gmail.com"
-              className="flex items-center justify-center space-x-2 bg-primary text-white px-6 py-3 rounded-lg hover:bg-accent transition-colors"
+              href={`mailto:${EMAIL}`}
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-white px-6 py-3 font-medium text-ink transition-colors hover:bg-sage-light"
             >
-              <Mail size={20} />
-              <span>Email me</span>
+              <Mail size={18} aria-hidden="true" />
+              {EMAIL}
             </a>
             <a
-              href="https://www.linkedin.com/in/anna-marti-estape"
+              href={LINKEDIN_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center space-x-2 bg-secondary text-text-primary px-6 py-3 rounded-lg hover:bg-gray-200 transition-colors"
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-white/40 px-6 py-3 font-medium text-white transition-colors hover:bg-white/10"
             >
-              <Link size={20} />
-              <span>LinkedIn Profile</span>
+              <Linkedin size={18} aria-hidden="true" />
+              LinkedIn
+            </a>
+            <a
+              href={CV_URL}
+              download
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-white/40 px-6 py-3 font-medium text-white transition-colors hover:bg-white/10"
+            >
+              <Download size={18} aria-hidden="true" />
+              Download CV
             </a>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+      <footer className="bg-ink pb-8 text-center text-sm text-white/70">
+        <div className="container border-t border-white/10 pt-8">
+          © {new Date().getFullYear()} Anna Martí Estapé
+        </div>
+      </footer>
+    </>
   );
 };
 

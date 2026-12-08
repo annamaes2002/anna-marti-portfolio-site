@@ -1,5 +1,5 @@
-
 import React from 'react';
+import Section from '@/components/Section';
 
 const Experience = () => {
   const experiences = [
@@ -7,56 +7,60 @@ const Experience = () => {
       title: "Secretary",
       company: "Master Network Committee FSS",
       type: "Executive Committee member",
-      period: "Oct 2024 - Present",
-      skills: ["Project management", "Communication", "Agenda"]
-    }, 
-    {
-      title: "Accounting Assistant",
-      company: "Estapé-Mir S.L.",
-      type: "Internship",
-      period: "Jul 2024 - Aug 2024",
-      skills: ["Office administration", "Microsoft Excel", "Accounting"]
+      location: "University of Groningen",
+      period: "Oct 2024 – Jul 2025",
+      points: [
+        "Project management and coordination across a multi-programme student network.",
+        "Communication, agenda-setting, and inter-programme stakeholder engagement."
+      ]
     },
     {
       title: "Waitress",
-      company: "Cato Catering", 
+      company: "Cato Catering",
       type: "Part-time job",
-      period: "Sep 2024 - Jul 2025",
-      skills: ["Customer service", "Teamwork", "Multitasking"]
+      location: "Groningen, Netherlands",
+      period: "Sep 2024 – Jul 2025",
+      points: ["Customer service, teamwork, and multitasking in a fast-paced environment."]
     },
-   
     {
       title: "English Translator",
-      company: "UN Volunteers Europe and Central Asia",
+      company: "UN Volunteers",
       type: "Volunteering",
-      period: "Jul 2023 - Aug 2023",
-      skills: ["Intercultural skills", "Advanced language proficiency", "Attention to detail"]
+      location: "Europe and Central Asia Regional Office",
+      period: "Jul 2023 – Aug 2023",
+      points: [
+        "Provided English translation for the UN Volunteers regional office, supporting intercultural communication and document preparation in a multilateral international context.",
+        "Applied advanced language proficiency and attention to detail across cross-cultural material."
+      ]
     }
   ];
 
   return (
-    <section className="py-20 bg-secondary" id="experience">
-      <div className="container mx-auto px-6">
-        <h2 className="text-3xl font-bold mb-12 text-text-primary">Professional Experience</h2>
-        <div className="grid md:grid-cols-2 gap-8">
-          {experiences.map((exp, index) => (
-            <div key={index} className="bg-white p-6 rounded-lg shadow-md animate-fade-in">
-              <h3 className="text-xl font-semibold text-text-primary">{exp.title}</h3>
-              <p className="text-primary mt-1">{exp.company}</p>
-              <p className="text-primary mt-1 font-semibold">{exp.type}</p>
-              <p className="text-gray-600 mt-1">{exp.period}</p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {exp.skills.map((skill, idx) => (
-                  <span key={idx} className="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm">
-                    {skill}
-                  </span>
+    <Section id="experience" eyebrow="Experience" title="Professional & voluntary experience">
+      <ol className="divide-y divide-line border-y border-line">
+        {experiences.map((exp) => (
+          <li
+            key={`${exp.company}-${exp.title}`}
+            className="grid gap-2 py-6 md:grid-cols-[180px_1fr] md:gap-8"
+          >
+            <p className="font-semibold text-forest">{exp.period}</p>
+            <div>
+              <h3 className="font-serif text-xl font-semibold text-ink md:text-2xl">
+                {exp.title}, {exp.company}
+              </h3>
+              <p className="mt-1 text-ink-muted">
+                {exp.type} · {exp.location}
+              </p>
+              <ul className="mt-3 max-w-prose list-disc space-y-1.5 pl-5 text-ink-muted marker:text-sage">
+                {exp.points.map((point) => (
+                  <li key={point}>{point}</li>
                 ))}
-              </div>
+              </ul>
             </div>
-          ))}
-        </div>
-      </div>
-    </section>
+          </li>
+        ))}
+      </ol>
+    </Section>
   );
 };
 

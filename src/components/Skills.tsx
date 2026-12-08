@@ -1,4 +1,5 @@
 import React from 'react';
+import Section from '@/components/Section';
 
 const Skills = () => {
   const languages = [
@@ -9,71 +10,63 @@ const Skills = () => {
   ];
 
   const technicalSkills = [
-    "R-Studio",
-    "Stata",
-    "Adobe Illustrator",
-    "Adobe Photoshop",
-    "GIS",
-    "Microsoft Office Package",
-    "Data Analysis",
-    "Statistics"
+    { name: "Microsoft Office", level: "Expert" },
+    { name: "Adobe Illustrator", level: "Proficient" },
+    { name: "RStudio & Stata", level: "Proficient" },
+    { name: "Adobe Photoshop", level: "Proficient" },
+    { name: "GIS / QGIS", level: "Intermediate" }
   ];
 
-  const interpersonalSkills = [
-    "Multidisciplinary analysis",
-    "Qualitative analysis",
-    "Environmental Impact Assessment",
-    "Social Impact Assessment",
-    "Driver's license"
+  const competencies = [
+    "Impact Assessment (EIA/SIA)",
+    "Policy Evaluation (CBA, MCA, MCCBA)",
+    "Stakeholder Engagement",
+    "Qualitative Research",
+    "ESG Advisory",
+    "Social Impact Analysis"
   ];
+
+  const other = [
+    "ISEP Membership",
+    "Full clean driver's licence"
+  ];
+
+  const LevelTable = ({ title, rows }: { title: string; rows: { name: string; level: string }[] }) => (
+    <div className="rounded-xl border border-line bg-white p-6">
+      <h3 className="font-serif text-xl font-semibold text-ink">{title}</h3>
+      <dl className="mt-4 divide-y divide-line">
+        {rows.map((row) => (
+          <div key={row.name} className="flex items-baseline justify-between gap-4 py-3">
+            <dt className="font-medium text-ink">{row.name}</dt>
+            <dd className="text-sm text-ink-muted">{row.level}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+
+  const ChipList = ({ title, items }: { title: string; items: string[] }) => (
+    <div className="rounded-xl border border-line bg-white p-6">
+      <h3 className="font-serif text-xl font-semibold text-ink">{title}</h3>
+      <ul className="mt-4 flex flex-wrap gap-2">
+        {items.map((item) => (
+          <li key={item} className="rounded-full bg-sage-light px-3 py-1.5 text-sm text-forest">
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 
   return (
-    <section className="py-20 bg-white" id="skills">
-      <div className="container mx-auto px-6">
-        <h2 className="text-3xl font-bold mb-12 text-text-primary">Skills & Languages</h2>
-
-        <div className="grid md:grid-cols-2 gap-12">
-          {/* Languages Section */}
-          <div className="animate-fade-in">
-            <h3 className="text-xl font-semibold mb-6 text-text-primary">Languages</h3>
-            <div className="grid grid-cols-2 gap-4">
-              {languages.map((lang, index) => (
-                <div key={index} className="p-4 bg-secondary rounded-lg">
-                  <h4 className="font-medium text-text-primary">{lang.name}</h4>
-                  <p className="text-white text-sm">{lang.level}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Skills Section */}
-          <div className="animate-fade-in">
-            {/* Technical Skills */}
-            <h3 className="text-xl font-semibold mb-6 text-text-primary">Technical Skills</h3>
-            <div className="flex flex-wrap gap-3">
-              {technicalSkills.map((skill, index) => (
-                <span key={index} className="bg-primary/10 text-primary px-4 py-2 rounded-full">
-                  {skill}
-                </span>
-              ))}
-            </div>
-
-            {/* Divider */}
-            <hr className="my-8 border-t border-gray-300" />
-
-            {/* Interpersonal Skills */}
-            <h3 className="text-xl font-semibold mb-6 text-text-primary">Interpersonal Skills</h3>
-            <div className="flex flex-wrap gap-3">
-              {interpersonalSkills.map((skill, index) => (
-                <span key={index} className="bg-primary/10 text-primary px-4 py-2 rounded-full">
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
+    <Section id="skills" eyebrow="Skills" title="Skills & languages">
+      <div className="grid gap-6 md:grid-cols-2">
+        <LevelTable title="Languages" rows={languages} />
+        <LevelTable title="Technical skills" rows={technicalSkills} />
+        <ChipList title="Competencies" items={competencies} />
+        <ChipList title="Other" items={other} />
       </div>
-    </section>
+    </Section>
   );
 };
 

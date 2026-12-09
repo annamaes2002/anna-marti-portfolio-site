@@ -166,7 +166,7 @@ const en: Content = {
       livingLab: {
         label: "Living Lab client project",
         context: "Group project, 4 students · Event manager",
-        summary: "Handbook for a real client: Tuinderij De Heerd, a new regenerative self-harvest garden on a historic wierde in Appingedam. Working as a four-person consultancy, the team analysed the site, its heritage and the local community to build a brand identity around the slogan 'Terug naar onze roots'. The handbook sets out a community engagement strategy for older residents, students and the local Turkish community, a social media plan with templates, and a costed programme of garden events. As event manager, I wrote the events programme and led the physical publicity strategy (flyers, brochures and a local distribution calendar), and contributed writing to other sections.",
+        summary: "Handbook for a real client: Tuinderij De Heerd, a new regenerative self-harvest garden on a historic wierde in Appingedam. Working as a four-person consultancy, the team analysed the site, its heritage and the local community to build a brand identity around the slogan 'Terug naar onze roots'. The handbook sets out a community engagement strategy, a social media plan with templates, and a costed programme of garden events. As event manager, I wrote the events programme and led the physical publicity strategy (flyers, brochures and a local distribution calendar), and contributed writing to other sections.",
         methods: ["SWOT analysis", "Brand identity prism", "Demographic analysis", "Community engagement strategy", "Event planning and costing"]
       },
       sneek: {

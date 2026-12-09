@@ -69,8 +69,9 @@ const en: Content = {
       "Policy Evaluation (CBA, MCA, MCCBA)",
       "Stakeholder Engagement",
       "Qualitative Research",
+      "Quantitative Research",
       "ESG Advisory",
-      "Social Impact Analysis"
+      "Data Analysis"
     ],
     otherTitle: "Other",
     other: ["ISEP Membership", "Full clean driver's licence"]
@@ -78,7 +79,6 @@ const en: Content = {
   education: {
     title: "Academic background",
     finalGrade: (grade) => `Final grade: ${grade}`,
-    averageGrade: (grade) => `Average grade: ${grade}`,
     dissertation: "Dissertation:",
     supervisor: "Supervisor:",
     seeProject: "See the project",

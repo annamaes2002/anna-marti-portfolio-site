@@ -71,8 +71,9 @@ const fr: Content = {
       "Évaluation des politiques publiques (CBA, MCA, MCCBA)",
       "Concertation des parties prenantes",
       "Recherche qualitative",
+      "Recherche quantitative",
       "Conseil ESG",
-      "Analyse d’impact social"
+      "Analyse de données"
     ],
     otherTitle: "Autres",
     other: ["Membre de l’ISEP", "Permis de conduire"]
@@ -80,7 +81,6 @@ const fr: Content = {
   education: {
     title: "Parcours universitaire",
     finalGrade: (grade) => `Note finale : ${grade}`,
-    averageGrade: (grade) => `Moyenne : ${grade}`,
     dissertation: "Mémoire :",
     supervisor: "Direction :",
     seeProject: "Voir le projet",

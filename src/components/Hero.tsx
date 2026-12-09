@@ -1,10 +1,12 @@
 import { Download, Linkedin, Mail, MapPin } from 'lucide-react';
-import { asset, CV_URL, LINKEDIN_URL } from '@/lib/site';
+import { asset, LINKEDIN_URL } from '@/lib/site';
+import { useCv } from '@/i18n/useCv';
 import { useI18n } from '@/i18n/context';
 import Section from '@/components/Section';
 
 const Hero = () => {
   const { t } = useI18n();
+  const cv = useCv();
 
   return (
     <>
@@ -30,14 +32,14 @@ const Hero = () => {
                 {t.hero.getInTouch}
               </a>
               <a
-                href={CV_URL}
+                href={cv.href}
                 download
-                hrefLang="en"
+                hrefLang={cv.lang}
                 className="inline-flex items-center gap-2 rounded-md border border-forest px-5 py-3 font-medium text-forest transition-colors hover:bg-sage-light"
               >
                 <Download size={18} aria-hidden="true" />
                 {t.common.downloadCv}
-                {t.common.inEnglish && <span className="sr-only"> {t.common.inEnglish}</span>}
+                {cv.note && <span className="sr-only"> {cv.note}</span>}
               </a>
               <a
                 href={LINKEDIN_URL}

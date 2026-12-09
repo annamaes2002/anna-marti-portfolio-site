@@ -69,8 +69,9 @@ const ca: Content = {
       "Avaluació de polítiques (CBA, MCA, MCCBA)",
       "Participació d’actors",
       "Recerca qualitativa",
+      "Recerca quantitativa",
       "Assessorament ESG",
-      "Anàlisi d’impacte social"
+      "Anàlisi de dades"
     ],
     otherTitle: "Altres",
     other: ["Membre de l’ISEP", "Carnet de conduir"]
@@ -78,7 +79,6 @@ const ca: Content = {
   education: {
     title: "Trajectòria acadèmica",
     finalGrade: (grade) => `Nota final: ${grade}`,
-    averageGrade: (grade) => `Nota mitjana: ${grade}`,
     dissertation: "Treball final:",
     supervisor: "Supervisió:",
     seeProject: "Mira el projecte",

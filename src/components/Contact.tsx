@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { Check, Copy, Download, Linkedin } from 'lucide-react';
-import { CV_URL, EMAIL, LINKEDIN_URL } from '@/lib/site';
+import { EMAIL, LINKEDIN_URL } from '@/lib/site';
+import { useCv } from '@/i18n/useCv';
 import { useI18n } from '@/i18n/context';
 
 const Contact = () => {
   const { t } = useI18n();
+  const cv = useCv();
   const [copied, setCopied] = useState(false);
 
   // mailto: does nothing for visitors without an email app, so copying is the dependable fallback.
@@ -47,14 +49,14 @@ const Contact = () => {
               <span className="sr-only"> {t.common.opensInNewTab}</span>
             </a>
             <a
-              href={CV_URL}
+              href={cv.href}
               download
-              hrefLang="en"
+              hrefLang={cv.lang}
               className="inline-flex items-center justify-center gap-2 rounded-md border border-white/40 px-6 py-3 font-medium text-white transition-colors hover:bg-white/10"
             >
               <Download size={18} aria-hidden="true" />
               {t.common.downloadCv}
-              {t.common.inEnglish && <span className="sr-only"> {t.common.inEnglish}</span>}
+              {cv.note && <span className="sr-only"> {cv.note}</span>}
             </a>
           </div>
         </div>

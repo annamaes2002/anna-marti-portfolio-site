@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Download, Menu, X } from 'lucide-react';
-import { CV_URL } from '@/lib/site';
+import { useCv } from '@/i18n/useCv';
 import { useI18n } from '@/i18n/context';
 import type { SectionId } from '@/i18n/types';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
@@ -9,6 +9,7 @@ const SECTION_IDS: SectionId[] = ['about', 'skills', 'education', 'experience', 
 
 const Navigation = () => {
   const { t } = useI18n();
+  const cv = useCv();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
 
@@ -35,10 +36,10 @@ const Navigation = () => {
     }`;
 
   const cvLink = (className: string) => (
-    <a href={CV_URL} download hrefLang="en" className={className}>
+    <a href={cv.href} download hrefLang={cv.lang} className={className}>
       <Download size={16} aria-hidden="true" />
       {t.common.downloadCv}
-      {t.common.inEnglish && <span className="sr-only"> {t.common.inEnglish}</span>}
+      {cv.note && <span className="sr-only"> {cv.note}</span>}
     </a>
   );
 

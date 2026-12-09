@@ -18,7 +18,7 @@ type Degree = {
   name: string;
   place: PlaceId;
   period: string;
-  grade: { kind: 'final' | 'average'; value: number };
+  grade: number;
   showFocus?: boolean;
   // projectId matches the id of the dissertation card in Projects.tsx.
   dissertation: { title: string; supervisor?: string; supervisorUrl?: string; projectId: string };
@@ -31,7 +31,7 @@ const education: Degree[] = [
     name: "MSc Society, Sustainability and Planning",
     place: "groningen",
     period: "2024–2025",
-    grade: { kind: "final", value: 7.6 },
+    grade: 7.6,
     showFocus: true,
     dissertation: {
       title: "Commerce and community: Understanding municipal markets as key infrastructures for neighbourhood social capital in Barcelona",
@@ -50,7 +50,7 @@ const education: Degree[] = [
     name: "Pre-MSc Society, Sustainability and Planning",
     place: "groningen",
     period: "2023–2024",
-    grade: { kind: "average", value: 8.16 },
+    grade: 8.16,
     dissertation: {
       title: "Addressing soundscape deterioration: Strategies for mitigating noise pollution in areas affected by overtourism",
       supervisor: "Özlem Altinkaya-Genel, PhD",
@@ -68,7 +68,7 @@ const education: Degree[] = [
     name: "BSc Global Studies",
     place: "upf",
     period: "2020–2023",
-    grade: { kind: "average", value: 8.4 },
+    grade: 8.4,
     dissertation: {
       title: "The UN’s Sustainable Development Target 6.5 in Geneva: Transboundary water management in Greater Geneva, a modern case study of hydro diplomacy",
       projectId: "project-bsc-dissertation"
@@ -163,7 +163,7 @@ const Education = () => {
             <div>
               <p className="font-semibold text-forest">{edu.period}</p>
               <p className="mt-1 text-sm font-medium text-ink">
-                {(edu.grade.kind === 'final' ? e.finalGrade : e.averageGrade)(formatNumber(edu.grade.value))}
+                {e.finalGrade(formatNumber(edu.grade))}
               </p>
             </div>
 

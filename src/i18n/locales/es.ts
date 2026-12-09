@@ -69,8 +69,9 @@ const es: Content = {
       "Evaluación de políticas (CBA, MCA, MCCBA)",
       "Participación de actores",
       "Investigación cualitativa",
+      "Investigación cuantitativa",
       "Asesoría ESG",
-      "Análisis de impacto social"
+      "Análisis de datos"
     ],
     otherTitle: "Otros",
     other: ["Miembro del ISEP", "Carné de conducir"]
@@ -78,7 +79,6 @@ const es: Content = {
   education: {
     title: "Trayectoria académica",
     finalGrade: (grade) => `Nota final: ${grade}`,
-    averageGrade: (grade) => `Nota media: ${grade}`,
     dissertation: "Trabajo final:",
     supervisor: "Supervisión:",
     seeProject: "Ver el proyecto",

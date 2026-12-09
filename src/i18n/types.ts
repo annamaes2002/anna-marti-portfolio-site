@@ -82,7 +82,6 @@ export type Content = {
   education: {
     title: string;
     finalGrade: (grade: string) => string;
-    averageGrade: (grade: string) => string;
     dissertation: string;
     supervisor: string;
     seeProject: string;

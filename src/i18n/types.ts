@@ -68,6 +68,14 @@ export type Content = {
     paragraphs: string[];
     facts: { label: string; value: string }[];
   };
+  /** Labels around the quotes from the letter of recommendation (the quotes stay in English). */
+  endorsement: {
+    label: string;
+    /** Followed by the programme name and the university. */
+    role: string;
+    thesisSupervisor: string;
+    readLetter: string;
+  };
   skills: {
     title: string;
     languagesTitle: string;

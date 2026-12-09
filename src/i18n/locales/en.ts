@@ -46,6 +46,12 @@ const en: Content = {
       { label: "Membership", value: "ISEP" }
     ]
   },
+  endorsement: {
+    label: "Letter of recommendation",
+    role: "Programme Coordinator, MSc",
+    thesisSupervisor: "my MSc thesis supervisor",
+    readLetter: "Read the full letter"
+  },
   skills: {
     title: "Skills & languages",
     languagesTitle: "Languages",

@@ -48,6 +48,12 @@ const fr: Content = {
       { label: "Adhésion", value: "ISEP" }
     ]
   },
+  endorsement: {
+    label: "Lettre de recommandation",
+    role: "Coordinatrice du master",
+    thesisSupervisor: "directrice de mon mémoire de master",
+    readLetter: "Lire la lettre complète"
+  },
   skills: {
     title: "Compétences et langues",
     languagesTitle: "Langues",

@@ -3,6 +3,7 @@ import { asset, LINKEDIN_URL } from '@/lib/site';
 import { useCv } from '@/i18n/useCv';
 import { useI18n } from '@/i18n/context';
 import Section from '@/components/Section';
+import { FeaturedEndorsement } from '@/components/Endorsement';
 
 const Hero = () => {
   const { t } = useI18n();
@@ -81,6 +82,8 @@ const Hero = () => {
             ))}
           </dl>
         </div>
+
+        <FeaturedEndorsement />
       </Section>
     </>
   );

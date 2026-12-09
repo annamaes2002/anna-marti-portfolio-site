@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ExternalLink, FileText } from 'lucide-react';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import Section from '@/components/Section';
+import { ThesisEndorsement } from '@/components/Endorsement';
 import { asset } from '@/lib/site';
 import { useI18n } from '@/i18n/context';
 import type { FigureId, PlaceId, ProjectId } from '@/i18n/types';
@@ -118,6 +119,7 @@ const ProjectCard = ({ project, onOpen }: { project: Project; onOpen: (pdf: Open
       <div className="min-w-0">
         <h4 lang="en" className="font-serif text-xl font-semibold leading-snug text-ink">{project.title}</h4>
         <p className="mt-3 max-w-prose text-justify hyphens-auto leading-relaxed text-ink-muted">{text.summary}</p>
+        {project.id === 'mscDissertation' && <ThesisEndorsement />}
 
         {project.figures && (
           <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

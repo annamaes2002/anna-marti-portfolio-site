@@ -46,6 +46,12 @@ const es: Content = {
       { label: "Afiliación", value: "ISEP" }
     ]
   },
+  endorsement: {
+    label: "Carta de recomendación",
+    role: "Coordinadora del máster",
+    thesisSupervisor: "supervisora de mi trabajo de fin de máster",
+    readLetter: "Lee la carta completa"
+  },
   skills: {
     title: "Competencias e idiomas",
     languagesTitle: "Idiomas",
